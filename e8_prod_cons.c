@@ -15,6 +15,7 @@ pthread_mutex_t mutex;
 
 void* producer(void* arg)
 {
+    (void)arg;
     for(int i=0;i<10;i++)
     {
         sem_wait(&empty);
@@ -31,6 +32,7 @@ void* producer(void* arg)
 
 void* consumer(void* arg)
 {
+    (void)arg;
     for(int i=0;i<10;i++)
     {
         sem_wait(&full);

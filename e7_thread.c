@@ -3,10 +3,10 @@
 #include<stdlib.h>
 #include<pthread.h>
 
-void* threadFunc(int* arg)
+void* threadFunc(void* arg)
 {
     int threadNum =*((int*)arg);
-    printf("Hello from thread %d",threadNum);
+    printf("Hello from thread %d\n",threadNum);
     return NULL;
 }
 
@@ -15,14 +15,19 @@ int main()
     int n;
 
     printf("Enter number of threads to be created: ");
-    scanf("%d",&n);
+    if(scanf("%d",&n)!=1 || n<=0)
+    {
+        printf("Please enter a positive integer\n");
+        return 1;
+    }
 
     pthread_t threads[n];
     int threadArgs[n];
 
     for(int i=0;i<n;i++)
     {
-        if(pthread_create(&threads[i], NULL, threadFunc, threadArgs[i])!=0)
+        threadArgs[i]=i+1;
+        if(pthread_create(&threads[i], NULL, threadFunc, &threadArgs[i])!=0)
         {
             perror("Thread creation failed");
             return 1;
@@ -34,6 +39,6 @@ int main()
         pthread_join(threads[i], NULL);
     }
 
-    printf("All threads finished execution");
+    printf("All threads finished execution\n");
     return 0;
 }

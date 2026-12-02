@@ -100,18 +100,19 @@ int main()
                     }
                 }
             }
-            if(found==0)
-            {
-                printf("\nSystem is not in safe state\n");
-                return 1;
-            }
+        }
+        // No unfinished process could proceed in a full pass: unsafe state
+        if(found==0)
+        {
+            printf("\nSystem is not in safe state\n");
+            return 1;
         }
     }
 
-    printf("\nSystem is in safe state\nSade sequence is ");
+    printf("\nSystem is in safe state\nSafe sequence is ");
     for(int i=0;i<numProc;i++)
     {
-        printf("P%d",safeSeq[i]);
+        printf("P%d%s",safeSeq[i],(i<numProc-1)?" -> ":"");
     }
     printf("\n");
     return 0;
