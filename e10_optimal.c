@@ -1,4 +1,4 @@
-// Page Replacement Policy - Optical
+// Page Replacement Policy - Optimal
 #include <stdio.h>
 
 void printFrames(int frames[], int n) {
